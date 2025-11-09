@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cabinet SerinityCare - Portail médecin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <header class="sidebar">
+        <div class="brand">
+          <span class="logo">SC</span>
+          <div>
+            <h1>SerenityCare</h1>
+            <p>Portail médecin</p>
+          </div>
+        </div>
+        <nav class="nav">
+          <button class="nav-item active" data-page="dashboard">
+            <span class="material-symbols-rounded">insights</span>
+            Tableau de bord
+          </button>
+          <button class="nav-item" data-page="patients">
+            <span class="material-symbols-rounded">personal_injury</span>
+            Patients
+          </button>
+          <button class="nav-item" data-page="appointments">
+            <span class="material-symbols-rounded">event_available</span>
+            Rendez-vous
+          </button>
+          <button class="nav-item" data-page="prescriptions">
+            <span class="material-symbols-rounded">receipt_long</span>
+            Ordonnances
+          </button>
+          <button class="nav-item" data-page="documents">
+            <span class="material-symbols-rounded">folder_shared</span>
+            Dossiers
+          </button>
+          <button class="nav-item" data-page="telemed">
+            <span class="material-symbols-rounded">videocam</span>
+            Téléconsultation
+          </button>
+          <button class="nav-item" data-page="settings">
+            <span class="material-symbols-rounded">shield_person</span>
+            Sécurité & RGPD
+          </button>
+        </nav>
+        <footer class="sidebar-footer">
+          <button id="syncCloud" class="btn ghost">
+            <span class="material-symbols-rounded">cloud_sync</span>
+            Sauvegarde cloud
+          </button>
+        </footer>
+      </header>
+
+      <main class="content">
+        <section class="page" data-page="dashboard">
+          <header class="page-header">
+            <div>
+              <h2>Bonjour Dr. Martin</h2>
+              <p>Voici la vue synthétique de votre activité aujourd’hui.</p>
+            </div>
+            <button class="btn primary" id="newConsultBtn">
+              <span class="material-symbols-rounded">add</span>
+              Nouvelle consultation
+            </button>
+          </header>
+          <div class="grid stats">
+            <article class="card stat">
+              <span class="label">Consultations</span>
+              <strong id="statConsultations">12</strong>
+              <small>6 en présentiel · 6 en visio</small>
+            </article>
+            <article class="card stat">
+              <span class="label">Renouvellements</span>
+              <strong id="statPrescriptions">8</strong>
+              <small>3 urgents <span class="dot urgent"></span></small>
+            </article>
+            <article class="card stat">
+              <span class="label">Messages non lus</span>
+              <strong id="statMessages">4</strong>
+              <small>Portail patient + messagerie sécurisée</small>
+            </article>
+            <article class="card stat">
+              <span class="label">Satisfaction</span>
+              <strong id="statSatisfaction">4.9 ★</strong>
+              <small>Basé sur 126 retours</small>
+            </article>
+          </div>
+          <div class="grid two">
+            <article class="card">
+              <header class="card-header">
+                <h3>Agenda rapide</h3>
+                <button class="btn ghost small" id="openAgenda">
+                  Voir l'agenda
+                </button>
+              </header>
+              <ul class="timeline" id="todayTimeline"></ul>
+            </article>
+            <article class="card">
+              <header class="card-header">
+                <h3>Alertes médicales</h3>
+                <button class="btn ghost small" id="clearAlerts">
+                  Marquer comme lu
+                </button>
+              </header>
+              <ul class="alerts" id="alertsList"></ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="page hidden" data-page="patients">
+          <header class="page-header">
+            <div>
+              <h2>Patients</h2>
+              <p>Ajoutez, recherchez et suivez votre base patient.</p>
+            </div>
+            <div class="header-actions">
+              <button class="btn ghost" id="importPatients">
+                <span class="material-symbols-rounded">file_download</span>
+                Importer
+              </button>
+              <button class="btn primary" id="addPatientBtn">
+                <span class="material-symbols-rounded">person_add</span>
+                Nouveau patient
+              </button>
+            </div>
+          </header>
+          <div class="card">
+            <div class="toolbar">
+              <label class="field">
+                <span class="material-symbols-rounded">search</span>
+                <input
+                  type="search"
+                  id="searchPatient"
+                  placeholder="Rechercher par nom, numéro de dossier..."
+                />
+              </label>
+              <label class="field field-select">
+                <span class="material-symbols-rounded">filter_list</span>
+                <select id="filterPatient">
+                  <option value="all">Tous les statuts</option>
+                  <option value="active">Suivi actif</option>
+                  <option value="monitoring">Surveillance rapprochée</option>
+                  <option value="chronic">Pathologies chroniques</option>
+                </select>
+              </label>
+            </div>
+            <div class="table-wrapper">
+              <table class="data-table" id="patientsTable">
+                <thead>
+                  <tr>
+                    <th>Patient</th>
+                    <th>Date de naissance</th>
+                    <th>Dernière visite</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="page hidden" data-page="appointments">
+          <header class="page-header">
+            <div>
+              <h2>Rendez-vous</h2>
+              <p>Visualisez et confirmez vos consultations.</p>
+            </div>
+            <button class="btn primary" id="createSlotBtn">
+              <span class="material-symbols-rounded">calendar_add_on</span>
+              Créer un créneau
+            </button>
+          </header>
+          <div class="grid two">
+            <article class="card">
+              <header class="card-header">
+                <h3>Agenda hebdo</h3>
+                <span class="tag">Semaine courante</span>
+              </header>
+              <ul class="schedule" id="weekSchedule"></ul>
+            </article>
+            <article class="card">
+              <header class="card-header">
+                <h3>Demandes à valider</h3>
+              </header>
+              <ul class="requests" id="requestsList"></ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="page hidden" data-page="prescriptions">
+          <header class="page-header">
+            <div>
+              <h2>Ordonnances</h2>
+              <p>Préparez et envoyez les prescriptions sécurisées.</p>
+            </div>
+            <div class="header-actions">
+              <button class="btn ghost" id="loadTemplate">
+                <span class="material-symbols-rounded">layers</span>
+                Modèles
+              </button>
+              <button class="btn primary" id="printPrescription">
+                <span class="material-symbols-rounded">print</span>
+                Imprimer
+              </button>
+            </div>
+          </header>
+          <div class="grid two">
+            <form class="card prescription-form" id="prescriptionForm">
+              <div class="field">
+                <label>Patient</label>
+                <select id="prescriptionPatient" required></select>
+              </div>
+              <div class="field">
+                <label>Motif</label>
+                <input
+                  type="text"
+                  id="prescriptionReason"
+                  placeholder="Renouvellement traitement HTA"
+                  required
+                />
+              </div>
+              <div class="field">
+                <label>Durée du traitement</label>
+                <input type="text" id="prescriptionDuration" placeholder="30 jours" />
+              </div>
+              <div class="medication-builder">
+                <header>
+                  <h3>Médicaments</h3>
+                  <button type="button" class="btn ghost small" id="addMedication">
+                    <span class="material-symbols-rounded">add</span>
+                    Ajouter
+                  </button>
+                </header>
+                <div class="medication-list" id="medicationList"></div>
+              </div>
+              <div class="field">
+                <label>Recommandations</label>
+                <textarea
+                  id="prescriptionNotes"
+                  rows="3"
+                  placeholder="Ex : contrôle tensionnel hebdomadaire, hydratation, activité physique adaptée."
+                ></textarea>
+              </div>
+              <div class="form-footer">
+                <button type="reset" class="btn ghost">Réinitialiser</button>
+                <button type="submit" class="btn primary">Générer</button>
+              </div>
+            </form>
+            <article class="card prescription-preview">
+              <header class="card-header">
+                <h3>Prévisualisation</h3>
+                <span class="tag success" id="previewStatus">En attente</span>
+              </header>
+              <div class="preview-body" id="previewBody"></div>
+              <footer class="preview-footer">
+                <p>Signature électronique : Dr. Aline Martin</p>
+                <button class="btn ghost" id="sendEprescription">
+                  <span class="material-symbols-rounded">outgoing_mail</span>
+                  Envoyer par messagerie sécurisée
+                </button>
+              </footer>
+            </article>
+          </div>
+        </section>
+
+        <section class="page hidden" data-page="documents">
+          <header class="page-header">
+            <div>
+              <h2>Dossiers médicaux</h2>
+              <p>Centralisez comptes rendus, imageries et bilans.</p>
+            </div>
+            <button class="btn primary" id="uploadDocument">
+              <span class="material-symbols-rounded">upload_file</span>
+              Ajouter un document
+            </button>
+          </header>
+          <div class="grid two">
+            <article class="card">
+              <header class="card-header">
+                <h3>Documents récents</h3>
+              </header>
+              <ul class="documents" id="documentsList"></ul>
+            </article>
+            <article class="card">
+              <header class="card-header">
+                <h3>Partage sécurisé</h3>
+              </header>
+              <div class="share-box">
+                <p>
+                  Partagez un dossier complet avec un confrère via un lien sécurisé (expiration 72h,
+                  traçabilité automatique).
+                </p>
+                <button class="btn ghost" id="createShareLink">
+                  <span class="material-symbols-rounded">link</span>
+                  Générer un lien
+                </button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="page hidden" data-page="telemed">
+          <header class="page-header">
+            <div>
+              <h2>Téléconsultation</h2>
+              <p>Lancez ou planifiez vos consultations vidéo sécurisées.</p>
+            </div>
+            <button class="btn primary" id="startTeleconsult">
+              <span class="material-symbols-rounded">play_circle</span>
+              Démarrer une visio
+            </button>
+          </header>
+          <div class="card">
+            <div class="telemed-grid">
+              <div class="telemed-stream">
+                <div class="stream-preview">
+                  <span class="stream-placeholder">Flux vidéo sécurisé</span>
+                </div>
+                <div class="stream-controls">
+                  <button class="btn ghost" id="toggleMic">
+                    <span class="material-symbols-rounded">mic</span>
+                    Micro
+                  </button>
+                  <button class="btn ghost" id="toggleCam">
+                    <span class="material-symbols-rounded">videocam</span>
+                    Caméra
+                  </button>
+                  <button class="btn danger" id="endCall">
+                    <span class="material-symbols-rounded">call_end</span>
+                    Terminer
+                  </button>
+                </div>
+              </div>
+              <aside class="telemed-side">
+                <h3>Notes instantanées</h3>
+                <textarea
+                  id="telemedNotes"
+                  rows="8"
+                  placeholder="Saisissez vos observations pendant la visio..."
+                ></textarea>
+                <button class="btn primary" id="saveTelemedNotes">
+                  <span class="material-symbols-rounded">save</span>
+                  Enregistrer dans le dossier patient
+                </button>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <section class="page hidden" data-page="settings">
+          <header class="page-header">
+            <div>
+              <h2>Sécurité & RGPD</h2>
+              <p>Paramétrez la conformité et la traçabilité.</p>
+            </div>
+            <button class="btn primary" id="runAudit">
+              <span class="material-symbols-rounded">policy</span>
+              Lancer un audit
+            </button>
+          </header>
+          <div class="grid two">
+            <article class="card">
+              <header class="card-header">
+                <h3>Journal des accès</h3>
+              </header>
+              <ul class="log" id="securityLog"></ul>
+            </article>
+            <article class="card">
+              <header class="card-header">
+                <h3>Contrôles automatiques</h3>
+              </header>
+              <ul class="checks" id="complianceChecks"></ul>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="dialog-backdrop hidden" id="dialogBackdrop">
+      <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+        <header class="dialog-header">
+          <h3 id="dialogTitle">Action</h3>
+          <button class="dialog-close" id="dialogClose" aria-label="Fermer">
+            <span class="material-symbols-rounded">close</span>
+          </button>
+        </header>
+        <div class="dialog-body" id="dialogBody"></div>
+        <footer class="dialog-footer" id="dialogFooter"></footer>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
+
